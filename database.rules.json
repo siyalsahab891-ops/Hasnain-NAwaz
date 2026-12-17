@@ -1,0 +1,43 @@
+{
+  "rules": {
+    "projectRequests": {
+      ".read": "auth != null && auth.token.email == 'siyalsahab891@gmail.com'",
+      "$requestId": {
+        ".read": "auth != null && auth.token.email == 'siyalsahab891@gmail.com'",
+        ".write": "(auth != null && auth.token.email == 'siyalsahab891@gmail.com') || (!data.exists() && newData.exists() && $requestId.matches(/^HN-[0-9]{6}-[A-F0-9]{6}$/) && newData.child('status').val() == 'PENDING' && newData.child('adminResponse').val() == '')",
+        ".validate": "newData.hasChildren(['requestId', 'trackingToken', 'customerName', 'customerEmail', 'customerWhatsApp', 'projectTitle', 'serviceType', 'projectDescription', 'budget', 'deliveryTime', 'status', 'createdAt', 'updatedAt']) && newData.child('requestId').val() == $requestId && newData.child('trackingToken').isString() && newData.child('trackingToken').val().matches(/^trk_[A-Za-z0-9]{24,48}$/) && newData.child('customerName').isString() && newData.child('customerName').val().length >= 2 && newData.child('customerName').val().length <= 120 && newData.child('customerEmail').isString() && newData.child('customerEmail').val().length >= 5 && newData.child('customerEmail').val().length <= 160 && newData.child('customerWhatsApp').isString() && newData.child('customerWhatsApp').val().length >= 6 && newData.child('customerWhatsApp').val().length <= 40 && newData.child('projectTitle').isString() && newData.child('projectTitle').val().length >= 3 && newData.child('projectTitle').val().length <= 160 && newData.child('serviceType').isString() && newData.child('serviceType').val().length >= 2 && newData.child('serviceType').val().length <= 80 && newData.child('projectDescription').isString() && newData.child('projectDescription').val().length >= 10 && newData.child('projectDescription').val().length <= 4000 && newData.child('budget').isString() && newData.child('budget').val().length >= 1 && newData.child('budget').val().length <= 80 && newData.child('deliveryTime').isString() && newData.child('deliveryTime').val().length >= 1 && newData.child('deliveryTime').val().length <= 80 && newData.child('createdAt').isNumber() && newData.child('updatedAt').isNumber() && ((auth != null && auth.token.email == 'siyalsahab891@gmail.com' && (newData.child('status').val() == 'PENDING' || newData.child('status').val() == 'ACCEPTED' || newData.child('status').val() == 'REJECTED' || newData.child('status').val() == 'IN_PROGRESS' || newData.child('status').val() == 'COMPLETED')) || (newData.child('status').val() == 'PENDING' && newData.child('adminResponse').val() == ''))"
+      }
+    },
+    "requestStatusLookup": {
+      ".read": "auth != null && auth.token.email == 'siyalsahab891@gmail.com'",
+      "$trackingToken": {
+        ".read": "(auth != null && auth.token.email == 'siyalsahab891@gmail.com') || ($trackingToken.matches(/^trk_[A-Za-z0-9]{24,48}$/) && data.exists())",
+        ".write": "(auth != null && auth.token.email == 'siyalsahab891@gmail.com') || (!data.exists() && newData.exists() && $trackingToken.matches(/^trk_[A-Za-z0-9]{24,48}$/) && newData.child('status').val() == 'PENDING' && newData.child('adminResponse').val() == '')",
+        ".validate": "newData.hasChildren(['requestId', 'projectTitle', 'serviceType', 'status', 'createdAt', 'updatedAt']) && newData.child('requestId').isString() && newData.child('projectTitle').isString() && newData.child('serviceType').isString() && newData.child('createdAt').isNumber() && newData.child('updatedAt').isNumber() && !newData.hasChild('customerEmail') && !newData.hasChild('customerWhatsApp') && !newData.hasChild('customerName') && ((auth != null && auth.token.email == 'siyalsahab891@gmail.com' && (newData.child('status').val() == 'PENDING' || newData.child('status').val() == 'ACCEPTED' || newData.child('status').val() == 'REJECTED' || newData.child('status').val() == 'IN_PROGRESS' || newData.child('status').val() == 'COMPLETED')) || (newData.child('status').val() == 'PENDING' && newData.child('adminResponse').val() == ''))"
+      }
+    },
+    "conversations": {
+      ".read": "auth != null && auth.token.email == 'siyalsahab891@gmail.com'",
+      "$conversationId": {
+        ".read": "(auth != null && auth.token.email == 'siyalsahab891@gmail.com') || ($conversationId.matches(/^conv_[A-Za-z0-9]{24,48}$/) && data.exists())",
+        ".write": "(auth != null && auth.token.email == 'siyalsahab891@gmail.com') || (!data.exists() && newData.exists() && $conversationId.matches(/^conv_[A-Za-z0-9]{24,48}$/))",
+        ".validate": "newData.hasChildren(['customerName', 'customerEmail', 'createdAt', 'updatedAt', 'lastMessage', 'lastSender']) && newData.child('customerName').isString() && newData.child('customerName').val().length >= 2 && newData.child('customerName').val().length <= 120 && newData.child('customerEmail').isString() && newData.child('customerEmail').val().length >= 5 && newData.child('customerEmail').val().length <= 160 && newData.child('createdAt').isNumber() && newData.child('updatedAt').isNumber() && newData.child('lastMessage').isString() && newData.child('lastMessage').val().length >= 1 && newData.child('lastMessage').val().length <= 2000",
+        "lastMessage": {
+          ".write": "(auth != null && auth.token.email == 'siyalsahab891@gmail.com') || ($conversationId.matches(/^conv_[A-Za-z0-9]{24,48}$/) && data.parent().exists() && newData.isString() && newData.val().length >= 1 && newData.val().length <= 2000)"
+        },
+        "lastSender": {
+          ".write": "(auth != null && auth.token.email == 'siyalsahab891@gmail.com') || ($conversationId.matches(/^conv_[A-Za-z0-9]{24,48}$/) && data.parent().exists() && newData.val() == 'customer')"
+        },
+        "updatedAt": {
+          ".write": "(auth != null && auth.token.email == 'siyalsahab891@gmail.com') || ($conversationId.matches(/^conv_[A-Za-z0-9]{24,48}$/) && data.parent().exists() && newData.isNumber())"
+        },
+        "messages": {
+          "$messageId": {
+            ".write": "(auth != null && auth.token.email == 'siyalsahab891@gmail.com') || ($conversationId.matches(/^conv_[A-Za-z0-9]{24,48}$/) && !data.exists() && newData.exists() && root.child('conversations').child($conversationId).exists())",
+            ".validate": "newData.hasChildren(['sender', 'message', 'timestamp', 'read']) && newData.child('message').isString() && newData.child('message').val().length >= 1 && newData.child('message').val().length <= 2000 && newData.child('timestamp').isNumber() && newData.child('read').isBoolean() && ((auth != null && auth.token.email == 'siyalsahab891@gmail.com' && (newData.child('sender').val() == 'admin' || newData.child('sender').val() == 'customer')) || (newData.child('sender').val() == 'customer' && newData.child('read').val() == false))"
+          }
+        }
+      }
+    }
+  }
+}
